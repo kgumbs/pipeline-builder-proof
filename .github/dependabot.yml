@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # Only the healthy Java scenario has third-party dependencies (JUnit); keep them current.
+  - package-ecosystem: maven
+    directory: "/"
+    target-branch: java-pass-healthy-app
+    schedule:
+      interval: weekly

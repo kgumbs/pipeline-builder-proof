@@ -1,0 +1,122 @@
+[
+  {
+    "scenario": "python-pass-healthy-app",
+    "language": "python",
+    "outcome": "Succeeded",
+    "failedStage": null,
+    "failedStep": null,
+    "finding": "None."
+  },
+  {
+    "scenario": "java-pass-healthy-app",
+    "language": "java",
+    "outcome": "Succeeded",
+    "failedStage": null,
+    "failedStep": null,
+    "finding": "None."
+  },
+  {
+    "scenario": "go-pass-healthy-app",
+    "language": "go",
+    "outcome": "Succeeded",
+    "failedStage": null,
+    "failedStep": null,
+    "finding": "None."
+  },
+  {
+    "scenario": "python-fail-vulnerable-dependency",
+    "language": "python",
+    "outcome": "Failed",
+    "failedStage": "Security",
+    "failedStep": "trivy",
+    "finding": "requests 2.19.1 \u2014 CVE-2018-18074 (credentials sent to a redirect host), plus CVE-2023-32681 and CVE-2024-35195; fixed in 2.32.4+."
+  },
+  {
+    "scenario": "python-fail-broken-unit-test",
+    "language": "python",
+    "outcome": "Failed",
+    "failedStage": "Build",
+    "failedStep": "python",
+    "finding": "pytest: 2 failed (test_ten_percent_off, test_order_total_with_discount)."
+  },
+  {
+    "scenario": "python-fail-insecure-code",
+    "language": "python",
+    "outcome": "Failed",
+    "failedStage": "Security",
+    "failedStep": "bandit",
+    "finding": "bandit B602 subprocess_popen_with_shell_equals_true (HIGH severity, HIGH confidence) in shipping.py."
+  },
+  {
+    "scenario": "python-fail-leaked-secret",
+    "language": "python",
+    "outcome": "Failed",
+    "failedStage": "Security",
+    "failedStep": "git-secrets",
+    "finding": "gitleaks generic-api-key in config/payment.env."
+  },
+  {
+    "scenario": "java-fail-vulnerable-dependency",
+    "language": "java",
+    "outcome": "Failed",
+    "failedStage": "Security",
+    "failedStep": "trivy",
+    "finding": "log4j-core 2.14.1 \u2014 CVE-2021-44228 'Log4Shell' (CRITICAL, on CISA's Known Exploited Vulnerabilities list), plus CVE-2021-45046 and others; fixed in 2.17.1+."
+  },
+  {
+    "scenario": "java-fail-broken-unit-test",
+    "language": "java",
+    "outcome": "Failed",
+    "failedStage": "Build",
+    "failedStep": "java",
+    "finding": "Maven Surefire: Tests run: 4, Failures: 2."
+  },
+  {
+    "scenario": "java-fail-insecure-code",
+    "language": "java",
+    "outcome": "Failed",
+    "failedStage": "Security",
+    "failedStep": "semgrep",
+    "finding": "semgrep java.lang.security.audit.formatted-sql-string and java.lang.security.audit.command-injection-formatted-runtime-call in OrderLookup.java."
+  },
+  {
+    "scenario": "java-fail-leaked-secret",
+    "language": "java",
+    "outcome": "Failed",
+    "failedStage": "Security",
+    "failedStep": "git-secrets",
+    "finding": "gitleaks generic-api-key in config/payment.env."
+  },
+  {
+    "scenario": "go-fail-vulnerable-dependency",
+    "language": "go",
+    "outcome": "Failed",
+    "failedStage": "Security",
+    "failedStep": "govulncheck",
+    "finding": "govulncheck GO-2022-1059 (CVE-2022-32149, denial of service in ParseAcceptLanguage) and GO-2021-0113 (CVE-2021-38561); fixed in x/text v0.3.8."
+  },
+  {
+    "scenario": "go-fail-broken-unit-test",
+    "language": "go",
+    "outcome": "Failed",
+    "failedStage": "Build",
+    "failedStep": "go",
+    "finding": "go test: --- FAIL: TestTenPercentOff, --- FAIL: TestOrderTotalWithDiscount."
+  },
+  {
+    "scenario": "go-fail-insecure-code",
+    "language": "go",
+    "outcome": "Failed",
+    "failedStage": "Security",
+    "failedStep": "gosec",
+    "finding": "gosec G402 'TLS InsecureSkipVerify set true' (HIGH) in carrier.go."
+  },
+  {
+    "scenario": "go-fail-leaked-secret",
+    "language": "go",
+    "outcome": "Failed",
+    "failedStage": "Security",
+    "failedStep": "git-secrets",
+    "finding": "gitleaks generic-api-key in config/payment.env."
+  }
+]
