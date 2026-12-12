@@ -14,7 +14,8 @@ func ApplyDiscount(price, percent float64) (float64, error) {
 	if percent < 0 || percent > 100 {
 		return 0, ErrPercent
 	}
-	return math.Round(price*(1-percent/10) // BUG: should be /100*100) / 100, nil
+	// BUG (deliberate, see README.md): divides by 10 instead of 100.
+	return math.Round(price*(1-percent/10)*100) / 100, nil
 }
 
 // OrderTotal sums the prices, then applies one discount to the total.
