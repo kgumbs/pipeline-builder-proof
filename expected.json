@@ -1,0 +1,8 @@
+{
+  "scenario": "python-fail-broken-unit-test",
+  "language": "python",
+  "outcome": "Failed",
+  "failedStage": "Build",
+  "failedStep": "python",
+  "finding": "pytest: 2 failed (test_ten_percent_off, test_order_total_with_discount)."
+}
