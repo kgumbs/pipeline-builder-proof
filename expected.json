@@ -1,0 +1,8 @@
+{
+  "scenario": "python-fail-vulnerable-dependency",
+  "language": "python",
+  "outcome": "Failed",
+  "failedStage": "Security",
+  "failedStep": "trivy",
+  "finding": "requests 2.19.1 \u2014 CVE-2018-18074 (credentials sent to a redirect host), plus CVE-2023-32681 and CVE-2024-35195; fixed in 2.32.4+."
+}

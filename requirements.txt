@@ -1,0 +1,2 @@
+# DELIBERATELY VULNERABLE (proof fixture): see README.md
+requests==2.19.1

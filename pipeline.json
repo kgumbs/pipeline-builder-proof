@@ -1,0 +1,92 @@
+{
+  "project": "pbproof_python_fail_vulnerable_dependency",
+  "organization": "system",
+  "synth": {
+    "plugin": {
+      "name": "BuildSynth",
+      "filter": {
+        "name": "cdk-synth",
+        "isActive": true,
+        "isDefault": true,
+        "visibility": "public"
+      }
+    },
+    "source": {
+      "type": "github",
+      "options": {
+        "repo": "kgumbs/pipeline-builder-proof",
+        "branch": "python-fail-vulnerable-dependency",
+        "trigger": "NONE"
+      }
+    }
+  },
+  "global": {
+    "aws:cdk:pipelines:codepipeline:selfmutation": true,
+    "aws:cdk:pipelines:codepipeline:usechangesets": false,
+    "aws:cdk:pipelines:codepipeline:crossaccountkeys": true,
+    "aws:cdk:pipelines:codepipeline:enablekeyrotation": true,
+    "aws:cdk:pipelines:codepipeline:publishassetsinparallel": true,
+    "aws:cdk:pipelines:codepipeline:dockerenabledforselfmutation": true,
+    "aws:cdk:pipelines:codepipeline:reusecrossregionsupportstacks": true
+  },
+  "stages": [
+    {
+      "stageName": "Build",
+      "steps": [
+        {
+          "plugin": {
+            "name": "python",
+            "filter": {
+              "name": "python",
+              "isActive": true,
+              "isDefault": true,
+              "visibility": "public"
+            }
+          },
+          "position": "pre"
+        }
+      ]
+    },
+    {
+      "stageName": "Security",
+      "steps": [
+        {
+          "plugin": {
+            "name": "bandit",
+            "filter": {
+              "name": "bandit",
+              "isActive": true,
+              "isDefault": true,
+              "visibility": "public"
+            }
+          },
+          "position": "pre"
+        },
+        {
+          "plugin": {
+            "name": "trivy",
+            "filter": {
+              "name": "trivy",
+              "isActive": true,
+              "isDefault": true,
+              "visibility": "public"
+            }
+          },
+          "position": "pre"
+        },
+        {
+          "plugin": {
+            "name": "git-secrets",
+            "filter": {
+              "name": "git-secrets",
+              "isActive": true,
+              "isDefault": true,
+              "visibility": "public"
+            }
+          },
+          "position": "post"
+        }
+      ]
+    }
+  ]
+}
