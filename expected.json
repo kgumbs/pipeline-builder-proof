@@ -1,0 +1,8 @@
+{
+  "scenario": "go-fail-insecure-code",
+  "language": "go",
+  "outcome": "Failed",
+  "failedStage": "Security",
+  "failedStep": "gosec",
+  "finding": "gosec G402 'TLS InsecureSkipVerify set true' (HIGH) in carrier.go."
+}
