@@ -9,7 +9,8 @@ public final class Pricing {
         if (percent < 0 || percent > 100) {
             throw new IllegalArgumentException("percent must be between 0 and 100");
         }
-        return Math.round(price * (1 - percent / 10)  // BUG: should be / 100 * 100) / 100.0;
+        // BUG (deliberate, see README.md): divides by 10 instead of 100.
+        return Math.round(price * (1 - percent / 10) * 100) / 100.0;
     }
 
     /** Sums the prices, then applies one discount to the total. */
