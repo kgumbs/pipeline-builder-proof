@@ -1,0 +1,92 @@
+{
+  "project": "pbproof_go_fail_broken_unit_test",
+  "organization": "system",
+  "synth": {
+    "plugin": {
+      "name": "BuildSynth",
+      "filter": {
+        "name": "cdk-synth",
+        "isActive": true,
+        "isDefault": true,
+        "visibility": "public"
+      }
+    },
+    "source": {
+      "type": "github",
+      "options": {
+        "repo": "kgumbs/pipeline-builder-proof",
+        "branch": "go-fail-broken-unit-test",
+        "trigger": "NONE"
+      }
+    }
+  },
+  "global": {
+    "aws:cdk:pipelines:codepipeline:selfmutation": true,
+    "aws:cdk:pipelines:codepipeline:usechangesets": false,
+    "aws:cdk:pipelines:codepipeline:crossaccountkeys": true,
+    "aws:cdk:pipelines:codepipeline:enablekeyrotation": true,
+    "aws:cdk:pipelines:codepipeline:publishassetsinparallel": true,
+    "aws:cdk:pipelines:codepipeline:dockerenabledforselfmutation": true,
+    "aws:cdk:pipelines:codepipeline:reusecrossregionsupportstacks": true
+  },
+  "stages": [
+    {
+      "stageName": "Build",
+      "steps": [
+        {
+          "plugin": {
+            "name": "go",
+            "filter": {
+              "name": "go",
+              "isActive": true,
+              "isDefault": true,
+              "visibility": "public"
+            }
+          },
+          "position": "pre"
+        }
+      ]
+    },
+    {
+      "stageName": "Security",
+      "steps": [
+        {
+          "plugin": {
+            "name": "govulncheck",
+            "filter": {
+              "name": "govulncheck",
+              "isActive": true,
+              "isDefault": true,
+              "visibility": "public"
+            }
+          },
+          "position": "pre"
+        },
+        {
+          "plugin": {
+            "name": "gosec",
+            "filter": {
+              "name": "gosec",
+              "isActive": true,
+              "isDefault": true,
+              "visibility": "public"
+            }
+          },
+          "position": "pre"
+        },
+        {
+          "plugin": {
+            "name": "git-secrets",
+            "filter": {
+              "name": "git-secrets",
+              "isActive": true,
+              "isDefault": true,
+              "visibility": "public"
+            }
+          },
+          "position": "post"
+        }
+      ]
+    }
+  ]
+}

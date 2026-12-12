@@ -1,0 +1,8 @@
+{
+  "scenario": "go-fail-broken-unit-test",
+  "language": "go",
+  "outcome": "Failed",
+  "failedStage": "Build",
+  "failedStep": "go",
+  "finding": "go test: --- FAIL: TestTenPercentOff, --- FAIL: TestOrderTotalWithDiscount."
+}
