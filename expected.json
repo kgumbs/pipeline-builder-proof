@@ -1,0 +1,8 @@
+{
+  "scenario": "python-pass-healthy-app",
+  "language": "python",
+  "outcome": "Succeeded",
+  "failedStage": null,
+  "failedStep": null,
+  "finding": "None."
+}
