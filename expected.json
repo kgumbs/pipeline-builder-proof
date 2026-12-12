@@ -1,0 +1,8 @@
+{
+  "scenario": "java-fail-leaked-secret",
+  "language": "java",
+  "outcome": "Failed",
+  "failedStage": "Security",
+  "failedStep": "git-secrets",
+  "finding": "gitleaks generic-api-key in config/payment.env."
+}
