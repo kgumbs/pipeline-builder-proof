@@ -1,0 +1,8 @@
+{
+  "scenario": "java-fail-vulnerable-dependency",
+  "language": "java",
+  "outcome": "Failed",
+  "failedStage": "Security",
+  "failedStep": "trivy",
+  "finding": "log4j-core 2.14.1 \u2014 CVE-2021-44228 'Log4Shell' (CRITICAL, on CISA's Known Exploited Vulnerabilities list), plus CVE-2021-45046 and others; fixed in 2.17.1+."
+}
