@@ -1,0 +1,8 @@
+{
+  "scenario": "go-fail-vulnerable-dependency",
+  "language": "go",
+  "outcome": "Failed",
+  "failedStage": "Security",
+  "failedStep": "govulncheck",
+  "finding": "govulncheck GO-2022-1059 (CVE-2022-32149, denial of service in ParseAcceptLanguage) and GO-2021-0113 (CVE-2021-38561); fixed in x/text v0.3.8."
+}
