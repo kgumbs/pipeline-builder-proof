@@ -1,0 +1,8 @@
+{
+  "scenario": "java-fail-insecure-code",
+  "language": "java",
+  "outcome": "Failed",
+  "failedStage": "Security",
+  "failedStep": "semgrep",
+  "finding": "semgrep java.lang.security.audit.formatted-sql-string and java.lang.security.audit.command-injection-formatted-runtime-call in OrderLookup.java."
+}
