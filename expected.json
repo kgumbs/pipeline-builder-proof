@@ -1,0 +1,8 @@
+{
+  "scenario": "python-fail-insecure-code",
+  "language": "python",
+  "outcome": "Failed",
+  "failedStage": "Security",
+  "failedStep": "bandit",
+  "finding": "bandit B602 subprocess_popen_with_shell_equals_true (HIGH severity, HIGH confidence) in shipping.py."
+}
