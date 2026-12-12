@@ -1,0 +1,8 @@
+{
+  "scenario": "go-pass-healthy-app",
+  "language": "go",
+  "outcome": "Succeeded",
+  "failedStage": null,
+  "failedStep": null,
+  "finding": "None."
+}
