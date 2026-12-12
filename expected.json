@@ -1,0 +1,8 @@
+{
+  "scenario": "java-pass-healthy-app",
+  "language": "java",
+  "outcome": "Succeeded",
+  "failedStage": null,
+  "failedStep": null,
+  "finding": "None."
+}
