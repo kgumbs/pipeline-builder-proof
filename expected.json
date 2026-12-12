@@ -1,0 +1,8 @@
+{
+  "scenario": "java-fail-broken-unit-test",
+  "language": "java",
+  "outcome": "Failed",
+  "failedStage": "Build",
+  "failedStep": "java",
+  "finding": "Maven Surefire: Tests run: 4, Failures: 2."
+}
